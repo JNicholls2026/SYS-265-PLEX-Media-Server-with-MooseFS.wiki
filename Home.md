@@ -2,6 +2,6 @@
 
 ## Outline:
 
-### [Steps]()
+### [Configuration]()
 
 ### [Troubleshooting]()
