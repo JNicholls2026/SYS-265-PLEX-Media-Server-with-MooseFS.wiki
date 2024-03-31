@@ -143,4 +143,8 @@ Check Disks and make sure that both configured chunks are there
 
 
 
-## 
+## Setup Linux Box Client
+
+
+
+
