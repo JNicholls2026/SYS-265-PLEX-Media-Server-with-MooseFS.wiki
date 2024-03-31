@@ -4,20 +4,31 @@
 ### Preliminary OpenAFS Links: 
 
 https://bobcares.com/blog/openafs-with-ubuntu-installation-howto/ 
+
 https://www.openafs.org/
+
 https://wiki.linux.njit.edu/index.php/Installing_an_OpenAFS_Client_on_Ubuntu 
+
 https://github.com/openafs-contrib/ansible-openafs 
+
 https://docs.openafs.org/index.html 
+
 https://wiki.openafs.org/ 
 
 
 ### Preliminary Puppet Notes: 
 
 https://www.puppet.com/docs/puppet/7/install_puppet.html 
+
 https://www.puppet.com/docs/puppet/7/file_serving
+
 https://forge.puppet.com/modules/vholer/openafs/readme 
+
 https://github.com/ncsa/puppet-openafs > Puppet Module to install and configure OpenAFS  
-[Puppet Overview](https://www.puppet.com/docs/puppet/8/puppet_overview.html?_gl=1*sy5ohg*_ga*MTAxMjM2MjI5MS4xNzExOTAzNjE0*_ga_7PSYLBBJPT*MTcxMTkwMzYxMy4xLjEuMTcxMTkwMzYzMC40My4wLjA.)
+
+[Puppet Overview](https://www.puppet.com/docs/puppet/8/puppet_overview.html?
+_gl=1*sy5ohg*_ga*MTAxMjM2MjI5MS4xNzExOTAzNjE0*_ga_7PSYLBBJPT*MTcxMTkwMzYxMy4xLjEuMTcxMTkwMzYzMC40My4wLjA.)
+
 
 ### First attempts in running [OpenAFS with Ubuntu](https://bobcares.com/blog/openafs-with-ubuntu-installation-howto/)
 
