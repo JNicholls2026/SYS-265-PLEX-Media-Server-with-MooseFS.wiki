@@ -182,4 +182,13 @@ mfsmount /mnt/mfs -H moosefs-master
 ![image](https://github.com/JNicholls2026/SYS-265-PLEX-Media-Server-with-MooseFS/assets/113251856/f4a064ec-4983-46ee-9b61-81bf4636ee15)
 
 
+## Testing MooseFS on Linux Box Client
+
+```
+cd /mnt/mfs #Mounted directory
+echo "test" > test1
+# In theory, this file should be viewable on all other MooseFS clients that have permitted access to viewing this mounted file.
+```
+
+![image](https://github.com/JNicholls2026/SYS-265-PLEX-Media-Server-with-MooseFS/assets/113251856/012ef6e2-6d75-4291-a480-3902d415d391)
 
