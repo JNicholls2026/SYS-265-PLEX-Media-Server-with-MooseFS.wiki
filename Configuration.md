@@ -148,6 +148,35 @@ Check Disks and make sure that both configured chunks are there
 
 ## Setup Linux Box Client
 
+```
+curl "https://repository.moosefs.com/RPM-GPG-KEY-MooseFS" > /etc/pki/rpm-gpg/RPM-GPG-KEY-MooseFS
+
+curl "http://repository.moosefs.com/MooseFS-3-el7.repo" > /etc/yum.repos.d/MooseFS.repo
+
+yum install fuse fuse-devel
+yum install moosefs-client
+
+vi /etc/hosts
+# Add this line: 10.0.5.200 mfsmaster
+
+firewall-cmd --zone=public --add-service=http --permanent
+firewall-cmd --zone=public --add-port=9425/tcp --permanent
+firewall-cmd --zone=public --add-port=9419/tcp --permanent
+firewall-cmd --zone=public --add-port=9420/tcp --permanent
+firewall-cmd --zone=public --add-port=9421/tcp --permanent
+firewall-cmd --zone=public --add-port=9422/tcp --permanent
+firewall-cmd --reload
+
+vi /etc/mfs/mfsmount.cfg
+# mfsmaster line equal to the web01-savannah IP address of 10.0.5.200
+
+mkdir -p /mnt/mfs
+mfsmount /mnt/mfs -H moosefs-master
+
+# Repeat for ALL other desired Linux Clients
+```
+
+![image](https://github.com/JNicholls2026/SYS-265-PLEX-Media-Server-with-MooseFS/assets/113251856/f4a064ec-4983-46ee-9b61-81bf4636ee15)
 
 
 
