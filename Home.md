@@ -2,8 +2,6 @@
 
 ## Outline:
 
-### [Networking VMs]()
+### [Steps]()
 
-### [Installation]()
-
-### [Management]()
+### [Troubleshooting]()
