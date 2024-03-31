@@ -1,5 +1,4 @@
-# The first attempts of the project 
-
+# The First Attempts of the Project
 
 ## Preliminary OpenAFS Links: 
 * https://bobcares.com/blog/openafs-with-ubuntu-installation-howto/ 
@@ -61,12 +60,12 @@ Documentation was sparse on the subject, and thus we decided to scrap it when we
 
 # Errors Found During the MooseFS Project
 
-# Curl Link Error
+## Curl Link Error
 * MooseFS: [MooseFS: Build and Installation Guide – Burnham Forensics](https://burnhamforensics.com/2019/04/06/moosefs-build-and-installation-guide/) 
 * Had to change the link that we were curling from since we got an error stating “file contains no section headers.” Got a new link to Curl from the CentOS section of [Download current version of MooseFS](https://moosefs.com/download/) 
 * Additionally, must edit the /etc/hosts file to list mfsmaster as a service on our controller machine (learned this from web and app security class)
 
-# Chunk Server Errors in GUI
+## Chunk Server Errors in GUI
 This error was found on the MooseFS website using 10.0.5.200 in the Disk section, instead of showing the two registered Chunk Servers 
 ```
 Traceback (most recent call last):
