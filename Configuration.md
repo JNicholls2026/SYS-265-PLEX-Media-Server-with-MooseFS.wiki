@@ -20,6 +20,9 @@ Five CentOS 7 Servers:
 * Two Chunk Servers - Chunk01 & Chunk02 (
 * One Client Server - 
 
+REMINDER
+* Both Chunk01, Chunk02, and Client Nmon02 servers contain HDD (Hypertext 
+
 Other important information for configuration
 * Gateway - 10.0.5.2
 * DNS - 10.0.5.5
