@@ -49,6 +49,8 @@ We realized early on that this would not work for us, as we didn’t want to inc
 
 # Errors found during the Project
 
+
+### This error was found on the MooseFS website using 10.0.5.200 in the Disk section, instead of showing the two registered Chunk Servers 
 ```
 Traceback (most recent call last):
   File "/usr/share/mfscgi/mfs.cgi", line 4623, in 
