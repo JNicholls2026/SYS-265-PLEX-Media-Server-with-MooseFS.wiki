@@ -92,6 +92,6 @@ https://moosefs.com/Content/Downloads/moosefs-3-0-users-manual.pdf  (User Manual
 
 https://www.linuxtrainingacademy.com/ports/ (Important Ports)
 
-**Resolution:**
+### Resolution:
 
 Configure the firewall set-up before configuring the chunk servers to the Controller server. Stick with the steps and do not skip ahead or else the Controller will be confused and unable to locate the chunk servers
