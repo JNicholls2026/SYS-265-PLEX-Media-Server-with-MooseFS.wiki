@@ -26,8 +26,7 @@ https://forge.puppet.com/modules/vholer/openafs/readme
 
 https://github.com/ncsa/puppet-openafs > Puppet Module to install and configure OpenAFS  
 
-[Puppet Overview](https://www.puppet.com/docs/puppet/8/puppet_overview.html?
-_gl=1*sy5ohg*_ga*MTAxMjM2MjI5MS4xNzExOTAzNjE0*_ga_7PSYLBBJPT*MTcxMTkwMzYxMy4xLjEuMTcxMTkwMzYzMC40My4wLjA.)
+[Puppet Overview](https://www.puppet.com/docs/puppet/8/puppet_overview.html_gl=1*sy5ohg*_ga*MTAxMjM2MjI5MS4xNzExOTAzNjE0*_ga_7PSYLBBJPT*MTcxMTkwMzYxMy4xLjEuMTcxMTkwMzYzMC40My4wLjA.)
 
 
 ### First attempts in running [OpenAFS with Ubuntu](https://bobcares.com/blog/openafs-with-ubuntu-installation-howto/)
