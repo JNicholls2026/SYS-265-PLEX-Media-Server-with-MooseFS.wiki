@@ -17,11 +17,11 @@ Below are the VM boxes that are going to be used for the project. Make sure to i
 Five CentOS 7 Servers:  
 * One Controller Server - Web01 (10.0.5.200)
 * One Metalogger Server - Nmon01 (10.0.5.10) 
-* Two Chunk Servers - Chunk01 & Chunk02 (
-* One Client Server - 
+* Two Chunk Servers - Chunk01 & Chunk02 (10.0.5.8 & 10.0.5.9) 
+* One Client Server - Nmon02 (10.0.5.13)
 
 REMINDER
-* Both Chunk01, Chunk02, and Client Nmon02 servers contain HDD (Hypertext 
+* Both Chunk01, Chunk02, and Client Nmon02 servers contain HDD (Hard Disk Drives) 
 
 Other important information for configuration
 * Gateway - 10.0.5.2
