@@ -28,6 +28,9 @@ Other important information for configuration
 * DNS - 10.0.5.5
 * Domain Name - (name).local ex: lily.local 
 
+REMINDER:
+* Anything in #'s within the instructions are comments 
+
 ***
 
 ## Setup CentOS7 Controller
