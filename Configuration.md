@@ -55,6 +55,7 @@ firewall-cmd --zone=public --add-port=9422/tcp --permanent
 firewall-cmd --reload
 ```
 
+
 ## Setup CentOS7 Metalogger
 
 ```
@@ -84,7 +85,7 @@ systemctl enable moosefs-metalogger
 systemctl start moosefs-metalogger
 ```
 
-## 2 CentOS servers with two HDDs as the two chunk servers
+## Two CentOS servers with two HDDs as the two chunk servers
 
 ```
 curl "https://repository.moosefs.com/RPM-GPG-KEY-MooseFS" > /etc/pki/rpm-gpg/RPM-GPG-KEY-MooseFS
@@ -133,3 +134,13 @@ firewall-cmd --reload
 systemctl enable moosefs-chunkserver
 systemctl start moosefs-chunkserver
 ```
+
+Enter https://10.0.5.200:9425 in a web browser to access MooseFS 
+
+Check Disks and make sure that both configured chunks are there 
+
+![image](https://github.com/JNicholls2026/SYS-265-Puppet-Automation-with-OpenAFS/assets/113251856/91aab098-462b-43c3-a3db-54886e069a1c)
+
+
+
+## 
