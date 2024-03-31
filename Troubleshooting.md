@@ -1,7 +1,7 @@
 # The first attempts of the project 
 
 
-Preliminary OpenAFS Links: 
+### Preliminary OpenAFS Links: 
 
 https://bobcares.com/blog/openafs-with-ubuntu-installation-howto/ 
 https://www.openafs.org/
@@ -10,16 +10,29 @@ https://github.com/openafs-contrib/ansible-openafs
 https://docs.openafs.org/index.html 
 https://wiki.openafs.org/ 
 
-**Chat GPT: **
 
-Yes, you can deploy a service that uses OpenAFS as its remote file system for storage. OpenAFS provides a distributed file system solution that allows you to store and manage files across multiple servers in a network. This can be useful for various applications and services that require shared file storage across different machines.
+### Preliminary Puppet Notes: 
 
-Here are some general steps to deploy a service that uses OpenAFS as its remote file system for storage:
+https://www.puppet.com/docs/puppet/7/install_puppet.html 
+https://www.puppet.com/docs/puppet/7/file_serving
+https://forge.puppet.com/modules/vholer/openafs/readme 
+https://github.com/ncsa/puppet-openafs > Puppet Module to install and configure OpenAFS  
+[Puppet Overview](https://www.puppet.com/docs/puppet/8/puppet_overview.html?_gl=1*sy5ohg*_ga*MTAxMjM2MjI5MS4xNzExOTAzNjE0*_ga_7PSYLBBJPT*MTcxMTkwMzYxMy4xLjEuMTcxMTkwMzYzMC40My4wLjA.)
 
-1. Set Up OpenAFS: First, you need to set up OpenAFS on the servers that will host your file system. This involves installing the OpenAFS software, configuring the AFS cells, and setting up authentication and access control as needed.
-1. Create AFS Volumes: Use the OpenAFS administration tools to create AFS volumes where your service will store its data. Volumes in OpenAFS are analogous to directories or folders where files are stored.
-1. Integrate with Your Service: Depending on the specific service you're deploying, you'll need to integrate it with OpenAFS for file storage. This may involve configuring the service to access AFS volumes using the AFS client software or libraries.
-1. Handle Authentication and Permissions: Ensure that your service handles authentication and permissions correctly when accessing files on the OpenAFS file system. OpenAFS supports access control lists (ACLs) and Kerberos-based authentication for security.
-1. Test and Monitor: After deploying your service, test its functionality thoroughly to ensure that it can read from and write to the OpenAFS file system as expected. Monitor the performance and health of your OpenAFS setup to detect and address any issues.
+### First attempts in running [OpenAFS with Ubuntu](https://bobcares.com/blog/openafs-with-ubuntu-installation-howto/)
 
-It's worth noting that while OpenAFS provides a scalable and distributed file system solution, it may not be suitable for all types of services or applications. Consider factors such as performance requirements, data consistency, and scalability needs when deciding to use OpenAFS as the remote file system for your service. Additionally, consult the OpenAFS documentation and community resources for detailed guidance on deploying and managing OpenAFS in production environments
+```
+sudo apt update
+
+sudo apt upgrade 
+
+sudo systemctl reboot 
+
+sudo apt-get install openafs-dbserver openafs-fileserver openafs-client
+```
+
+![image](https://github.com/JNicholls2026/SYS-265-Puppet-Automation-with-OpenAFS/assets/113251856/9aa16e4a-0a00-4c34-a87a-17a08b1ab5a2)
+
+We realized early on that this would not work for us, as we didn’t want to include Kerberos, which is a protocol for authenticating service requests between hosts in an untrusted network, which is too much work when trying to balance two more services. There are also issues with Kerberos regarding configuration, clock skew (when the same clock signal arrives at different components at different times from delay), any network issues, or password changes. 
+
+
