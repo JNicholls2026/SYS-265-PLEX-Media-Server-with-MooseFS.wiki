@@ -54,3 +54,82 @@ firewall-cmd --zone=public --add-port=9421/tcp --permanent
 firewall-cmd --zone=public --add-port=9422/tcp --permanent
 firewall-cmd --reload
 ```
+
+## Setup CentOS7 Metalogger
+
+```
+curl "https://repository.moosefs.com/RPM-GPG-KEY-MooseFS" > /etc/pki/rpm-gpg/RPM-GPG-KEY-MooseFS
+
+curl "http://repository.moosefs.com/MooseFS-3-el7.repo" > /etc/yum.repos.d/MooseFS.repo
+
+vi /etc/hosts
+# Add this line: 10.0.5.200 mfsmaster
+
+yum install moosefs-metalogger
+
+cd /etc/mfs
+vi mfsmetalogger.cfg 
+# change name of MASTER_HOST to DNS name web01-savannah
+# remove the hastag next to MASTER_HOST 
+
+firewall-cmd --zone=public --add-service=http --permanent
+firewall-cmd --zone=public --add-port=9425/tcp --permanent
+firewall-cmd --zone=public --add-port=9419/tcp --permanent
+firewall-cmd --zone=public --add-port=9420/tcp --permanent
+firewall-cmd --zone=public --add-port=9421/tcp --permanent
+firewall-cmd --zone=public --add-port=9422/tcp --permanent
+firewall-cmd --reload
+
+systemctl enable moosefs-metalogger
+systemctl start moosefs-metalogger
+```
+
+## 2 CentOS servers with two HDDs as the two chunk servers
+
+```
+curl "https://repository.moosefs.com/RPM-GPG-KEY-MooseFS" > /etc/pki/rpm-gpg/RPM-GPG-KEY-MooseFS
+
+curl "http://repository.moosefs.com/MooseFS-3-el7.repo" > /etc/yum.repos.d/MooseFS.repo
+
+yum install moosefs-chunkserver
+
+cd /etc/mfs
+vi mfschunkserver.cfg
+# change name of MASTER_HOST to DNS name web01-savannah
+
+vi /etc/hosts
+# Add this line: 10.0.5.200 mfsmaster
+
+parted -l
+parted --align optimal /dev/sdb
+
+(parted) mklabel gpt
+(parted) mkpart mfschunks1 0% 100%
+(parted) q
+
+yum install xfsprogs
+mkfs.xfs /dev/sdb1
+
+sudo vi /etc/fstab
+	# Add this line: /dev/sdb1/   /mnt/mfschunks1   xfs   defaults   0   0
+
+mkdir /mnt/mfschunks1
+mount /mnt/mfschunks1
+
+chown mfs:mfs /mnt/mfschunks1
+chmod 770 /mnt/mfschunks1
+
+sudo vi /etc/mfs/mfshdd.cfg
+# Add this line: /mnt/mfschunks1
+
+firewall-cmd --zone=public --add-service=http --permanent
+firewall-cmd --zone=public --add-port=9425/tcp --permanent
+firewall-cmd --zone=public --add-port=9419/tcp --permanent
+firewall-cmd --zone=public --add-port=9420/tcp --permanent
+firewall-cmd --zone=public --add-port=9421/tcp --permanent
+firewall-cmd --zone=public --add-port=9422/tcp --permanent
+firewall-cmd --reload
+
+systemctl enable moosefs-chunkserver
+systemctl start moosefs-chunkserver
+```
