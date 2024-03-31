@@ -55,4 +55,6 @@ firewall-cmd --zone=public --add-port=9422/tcp --permanent
 firewall-cmd --reload
 ```
 
-
+MooseFS: [MooseFS: Build and Installation Guide – Burnham Forensics](https://burnhamforensics.com/2019/04/06/moosefs-build-and-installation-guide/) 
+* Had to change the link that we were curling from since we got an error stating “file contains no section headers.” Got a new link to Curl from the CentOS section of [Download current version of MooseFS](https://moosefs.com/download/) 
+* Additionally, must edit the /etc/hosts file to list mfsmaster as a service on our controller machine (learned this from web and app security class)
