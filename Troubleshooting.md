@@ -28,6 +28,28 @@ https://github.com/ncsa/puppet-openafs > Puppet Module to install and configure 
 
 [Puppet Overview](https://www.puppet.com/docs/puppet/8/puppet_overview.html_gl=1*sy5ohg*_ga*MTAxMjM2MjI5MS4xNzExOTAzNjE0*_ga_7PSYLBBJPT*MTcxMTkwMzYxMy4xLjEuMTcxMTkwMzYzMC40My4wLjA.)
 
+### Ideas for defining a Puppet manifest for installing OpenAFS to manage configurations 
+```
+# Install OpenAFS package
+package { 'openafs-client':
+  ensure => installed,
+}
+
+# Manage afs.conf configuration file
+file { '/etc/openafs/afs.conf':
+  ensure  => present,
+  content => template('module/afs.conf.erb'),
+  notify  => Service['openafs-client'],
+}
+
+# Start the OpenAFS client service
+service { 'openafs-client':
+  ensure => running,
+  enable => true,
+  require => Package['openafs-client'],
+}
+```
+
 
 ### First attempts in running [OpenAFS with Ubuntu](https://bobcares.com/blog/openafs-with-ubuntu-installation-howto/)
 
