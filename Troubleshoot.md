@@ -68,8 +68,16 @@ sudo apt-get install openafs-dbserver openafs-fileserver openafs-client
 We realized early on that this would not work for us, as we didn’t want to include Kerberos, which is a protocol for authenticating service requests between hosts in an untrusted network, which is too much work when trying to balance two more services. There are also issues with Kerberos regarding configuration, clock skew (when the same clock signal arrives at different components at different times from delay), any network issues, or password changes. 
 
 ***
+***
+***
 
 # Errors found during the Project
+
+### MooseFS: [MooseFS: Build and Installation Guide – Burnham Forensics](https://burnhamforensics.com/2019/04/06/moosefs-build-and-installation-guide/) 
+* Had to change the link that we were curling from since we got an error stating “file contains no section headers.” Got a new link to Curl from the CentOS section of [Download current version of MooseFS](https://moosefs.com/download/) 
+* Additionally, must edit the /etc/hosts file to list mfsmaster as a service on our controller machine (learned this from web and app security class)
+
+
 
 ### This error was found on the MooseFS website using 10.0.5.200 in the Disk section, instead of showing the two registered Chunk Servers 
 ```
