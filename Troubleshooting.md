@@ -35,4 +35,26 @@ sudo apt-get install openafs-dbserver openafs-fileserver openafs-client
 
 We realized early on that this would not work for us, as we didn’t want to include Kerberos, which is a protocol for authenticating service requests between hosts in an untrusted network, which is too much work when trying to balance two more services. There are also issues with Kerberos regarding configuration, clock skew (when the same clock signal arrives at different components at different times from delay), any network issues, or password changes. 
 
+***
+
+# Errors found during the Project
+
+```
+Traceback (most recent call last):
+  File "/usr/share/mfscgi/mfs.cgi", line 4623, in 
+    conn = MFSConn(hostip,port)
+  File "/usr/share/mfscgi/mfs.cgi", line 1427, in __init__
+    self.connect()
+  File "/usr/share/mfscgi/mfs.cgi", line 1450, in connect
+    self.socket.connect((self.host,self.port))
+  File "/usr/lib64/python2.7/socket.py", line 224, in meth
+    return getattr(self._sock,name)(*args)
+error: [Errno 113] No route to host
+```
+
+https://github.com/moosefs/moosefs/issues/93 (HDD list not showing in cgi server web interface) 
+
+https://moosefs.com/Content/Downloads/moosefs-3-0-users-manual.pdf  (User Manual)
+
+https://www.linuxtrainingacademy.com/ports/ (Important Ports)
 
