@@ -94,4 +94,4 @@ https://www.linuxtrainingacademy.com/ports/ (Important Ports)
 
 **Resolution:**
 
-Configure the firewall set-up before configuring the chunk servers to the Controller server. Don't 
+Configure the firewall set-up before configuring the chunk servers to the Controller server. Stick with the steps and do not skip ahead or else the Controller will be confused and unable to locate the chunk servers
