@@ -4,4 +4,4 @@
 
 ### [Configuration]()
 
-### [Troubleshooting](https://github.com/JNicholls2026/SYS-265-Puppet-Automation-with-OpenAFS/wiki/Troubleshooting)
+### [Troubleshooting](https://github.com/JNicholls2026/SYS-265-Puppet-Automation-with-OpenAFS/wiki/Troubleshoot)
