@@ -15,24 +15,22 @@
 Below are the VM boxes that are going to be used for the project. Make sure to include snapshots and that they are all configured to the correct LAN. 
 
 **Five CentOS 7 Servers:** 
-* One Controller Server - Web01 (10.0.5.200)
-* One Metalogger Server - Nmon01 (10.0.5.10) 
-* Two Chunk Servers - Chunk01 & Chunk02 (10.0.5.8 & 10.0.5.9) 
-* One Client Server - Nmon02 (10.0.5.13)
+* One Controller Server - web01-savannah (10.0.5.200)
+* One Metalogger Server - nmon01-savannah (10.0.5.11) 
+* Two Chunk Servers - chunk01-savannah & chunk02-savannah (10.0.5.8 & 10.0.5.9)  
+  - Two HDDs on each, one HDD each is not configured, about 16GB each. 
+* One Client Server - nmon02-savannah (10.0.5.13)
 
-**REMINDER**
-* Both Chunk01, Chunk02, and Client Nmon02 servers contain HDD (Hard Disk Drives) 
 
 **Other important information for configuration**
 * Gateway - 10.0.5.2
 * DNS - 10.0.5.5
-* Domain Name - (name).local ex: lily.local 
+* Domain Name - (name).local ex: savannah.local 
 
 **REMINDER:**
 * Anything in #'s within the instructions are comments 
 
 ***
-
 ## Setup CentOS7 Controller
 
 ```
@@ -59,9 +57,11 @@ firewall-cmd --zone=public --add-port=9420/tcp --permanent
 firewall-cmd --zone=public --add-port=9421/tcp --permanent
 firewall-cmd --zone=public --add-port=9422/tcp --permanent
 firewall-cmd --reload
+
+# Should be able to access the MooseFS GUI via 10.0.5.200:9425 in a web browser
 ```
 
-
+***
 ## Setup CentOS7 Metalogger
 
 ```
@@ -91,7 +91,9 @@ systemctl enable moosefs-metalogger
 systemctl start moosefs-metalogger
 ```
 
+***
 ## Two CentOS servers with two HDDs as the two chunk servers
+* chunk01-savannah (10.0.5.8) and chunk02-savannah (10.0.5.9) ([documentation](https://github.com/savannahc502/SavC-TechJournal-SYS255/wiki/Lab-11%3A-Linux-Lab) for Linux Domain Join if wanted)
 
 ```
 curl "https://repository.moosefs.com/RPM-GPG-KEY-MooseFS" > /etc/pki/rpm-gpg/RPM-GPG-KEY-MooseFS
@@ -141,15 +143,16 @@ systemctl enable moosefs-chunkserver
 systemctl start moosefs-chunkserver
 ```
 
-Enter https://10.0.5.200:9425 in a web browser to access MooseFS 
-
-Check Disks and make sure that both configured chunks are there 
-
+***
 ![image](https://github.com/JNicholls2026/SYS-265-Puppet-Automation-with-OpenAFS/assets/113251856/91aab098-462b-43c3-a3db-54886e069a1c)
+* Enter https://10.0.5.200:9425 in a web browser to access MooseFS 
+* Check Disks and make sure that both configured chunks are there 
+* Check servers and make sure all three servers are present (both chunks and the metalogger) 
 
-
-
+***
 ## Setup Linux Box Client
+* Simple testing box, more clients to come
+* nmon02 -savannah at 10.0.5.13 
 
 ```
 curl "https://repository.moosefs.com/RPM-GPG-KEY-MooseFS" > /etc/pki/rpm-gpg/RPM-GPG-KEY-MooseFS
@@ -181,7 +184,7 @@ mfsmount /mnt/mfs -H moosefs-master
 
 ![image](https://github.com/JNicholls2026/SYS-265-PLEX-Media-Server-with-MooseFS/assets/113251856/f4a064ec-4983-46ee-9b61-81bf4636ee15)
 
-
+***
 ## Testing MooseFS on Linux Box Client
 
 ```
