@@ -14,7 +14,7 @@
 
 Below are the VM boxes that are going to be used for the project. Make sure to include snapshots and that they are all configured to the correct LAN. 
 
-Four CentOS 7 Servers and One Linux box:  
+Five CentOS 7 Servers:  
 * One Controller Server - Web01 (10.0.5.200)
 * One Metalogger Server - Nmon01 (10.0.5.10) 
 * Two Chunk Servers - Chunk01 & Chunk02 (
@@ -27,7 +27,32 @@ Other important information for configuration
 
 ***
 
+## Setup CentOS7 Controller
 
+```
+# Installing MooseFS Controller 
 
+curl "https://repository.moosefs.com/RPM-GPG-KEY-MooseFS" > /etc/pki/rpm-gpg/RPM-GPG-KEY-MooseFS
+
+curl "http://repository.moosefs.com/MooseFS-3-el7.repo" > /etc/yum.repos.d/MooseFS.repo
+
+yum install moosefs-master moosefs-cgi moosefs-cgiserv moosefs-cli
+
+vi /etc/hosts
+# Add this line: 10.0.5.200 mfsmaster
+
+systemctl enable moosefs-master
+systemctl start moosefs-master
+systemctl enable moosefs-cgiserv
+systemctl start moosefs-cgiserv
+
+firewall-cmd --zone=public --add-service=http --permanent
+firewall-cmd --zone=public --add-port=9425/tcp --permanent
+firewall-cmd --zone=public --add-port=9419/tcp --permanent
+firewall-cmd --zone=public --add-port=9420/tcp --permanent
+firewall-cmd --zone=public --add-port=9421/tcp --permanent
+firewall-cmd --zone=public --add-port=9422/tcp --permanent
+firewall-cmd --reload
+```
 
 
