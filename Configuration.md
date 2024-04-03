@@ -15,11 +15,11 @@
 Below are the VM boxes that are going to be used for the project. Make sure to include snapshots and that they are all configured to the correct LAN. 
 
 **Five CentOS 7 Servers:** 
-* One Controller Server - web01-savannah (10.0.5.200)
-* One Metalogger Server - nmon01-savannah (10.0.5.11) 
-* Two Chunk Servers - chunk01-savannah & chunk02-savannah (10.0.5.8 & 10.0.5.9)  
+* One Controller Server - web01 (10.0.5.200)
+* One Metalogger Server - nmon01 (10.0.5.11) 
+* Two Chunk Servers - chunk01 & chunk02 (10.0.5.8 & 10.0.5.9)  
   - Two HDDs on each, one HDD each is not configured, about 16GB each. 
-* One Client Server - nmon02-savannah (10.0.5.13)
+* One Client Server - nmon02 (10.0.5.13)
 
 
 **Other important information for configuration**
@@ -99,7 +99,7 @@ systemctl start moosefs-metalogger
 
 ***
 ## Two CentOS servers with two HDDs as the two chunk servers
-* chunk01-savannah (10.0.5.8) and chunk02-savannah (10.0.5.9) ([documentation](https://github.com/savannahc502/SavC-TechJournal-SYS255/wiki/Lab-11%3A-Linux-Lab) for Linux Domain Join if wanted)
+* chunk01 (10.0.5.8) and chunk02 (10.0.5.9) ([documentation](https://github.com/savannahc502/SavC-TechJournal-SYS255/wiki/Lab-11%3A-Linux-Lab) for Linux Domain Join if wanted)
 
 ```
 curl "https://repository.moosefs.com/RPM-GPG-KEY-MooseFS" > /etc/pki/rpm-gpg/RPM-GPG-KEY-MooseFS
@@ -158,7 +158,7 @@ systemctl start moosefs-chunkserver
 ***
 ## Setup Linux Box Client
 * Simple testing box, more clients to come
-* nmon02 -savannah at 10.0.5.13 
+* nmon02 - at 10.0.5.13 
 
 ```
 curl "https://repository.moosefs.com/RPM-GPG-KEY-MooseFS" > /etc/pki/rpm-gpg/RPM-GPG-KEY-MooseFS
@@ -202,5 +202,29 @@ echo "test" > test1
 ![image](https://github.com/JNicholls2026/SYS-265-PLEX-Media-Server-with-MooseFS/assets/113251856/012ef6e2-6d75-4291-a480-3902d415d391)
 
 ***
-# `Part II | Installing Plex`
+# `Part II | Plex Configureations`
 ***
+
+## Installing Plex on nmon02 (10.0.5.13)
+* [Installation Resources](https://support.plex.tv/articles/200288586-installation/)
+* [Plex downloads](https://www.plex.tv/media-server-downloads/?cat=computer&plat=windows)
+
+The link for installation can be found when hovering over the correct installation service 
+
+![image](https://github.com/JNicholls2026/SYS-265-PLEX-Media-Server-with-MooseFS/assets/113251856/52771f44-bfd8-4463-ae08-41186af223f0)
+
+```
+# Installing Plex on a CentOS 7 Machine 
+sudo yum install epel-release
+
+sudo rpm -Uvh [https://downloads.plex.tv/plex-media-server-new/1.40.1.8227-c0dd5a73e/redhat/plexmediaserver-1.40.1.8227-c0dd5a73e.x86_64.rpm](https://downloads.plex.tv/plex-media-server-new/1.40.1.8227-c0dd5a73e/redhat/plexmediaserver-1.40.1.8227-c0dd5a73e.x86_64.rpm?_gl=1*p96dw0*_ga*MzE2NzcxMjMwLjE3MTIxNzYzNDg.*_ga_G6FQWNSENB*MTcxMjE3NjM0Ny4xLjEuMTcxMjE3NjM4Mi4yNS4wLjA)
+
+sudo yum install dnf
+sudo dnf install plexmediaserver-1.40.1.8227-c0dd5a73e.x86_64
+sudo systemctl status plexmediaserver
+
+firewall-cmd --zone=public --add-port=32400/tcp --permanent
+firewall-cmd --reload
+
+	# Access the Plex web interface by navigating to http://10.0.5.13:32400/web in a web browser.
+```
