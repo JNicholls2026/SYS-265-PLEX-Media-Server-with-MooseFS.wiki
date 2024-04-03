@@ -242,10 +242,48 @@ Go to the dashboard and select the “Add Library” option, select the type, an
 Next screen, select the “Browse for Media Folder) and select the specific mounting for MooseFS (our case /mnt/mfs), then “Add Library” 
 
 ![image](https://github.com/JNicholls2026/SYS-265-PLEX-Media-Server-with-MooseFS/assets/113251856/33a629a0-3d1c-4498-bb5f-368719ad4800)
+* Click Next and then Done
+* Plex will automatically begin scanning the directory for media files 
 
-Click Next and then Done
+### Testing Plex Access to the Mounted Directory 
+Download an mp4 file into the mounted directory (/mnt/mfs) 
+* For our project, we downloaded an [mp4 file](https://github.com/JNicholls2026/SYS-265-PLEX-Media-Server-with-MooseFS/raw/main/Pelican%E2%80%99t%20eat%20a%20Capybara.mp4) to this GitHub repository and then downloaded it on the nmon02-savannah machine using `wget` command 
 
-Plex will automatically begin scanning the directory for media files (in this case we do not have any, but if you did put media files in the /mnt/mfs folder it will scan those in the process)
+![image](https://github.com/JNicholls2026/SYS-265-PLEX-Media-Server-with-MooseFS/assets/113316987/5f7ce1c7-3002-4a5a-812c-6681853959e0)
+* Should be accessible in the Library now!!! 
 
-Navigate to the movies library and your media files (if created) will be there
+***
+## Testing Accessibility on other MooseFS Clients 
+Testing if ansible01-savannah 10.0.5.91 can view /mnt/mfs and the mp4 file: 
 
+```
+curl "https://repository.moosefs.com/RPM-GPG-KEY-MooseFS" > /etc/pki/rpm-gpg/RPM-GPG-KEY-MooseFS
+
+curl "http://repository.moosefs.com/MooseFS-3-el7.repo" > /etc/yum.repos.d/MooseFS.repo
+
+yum install fuse fuse-devel
+yum install moosefs-client
+
+vi /etc/hosts
+# Add this line: 10.0.5.200 mfsmaster
+
+firewall-cmd --zone=public --add-service=http --permanent
+firewall-cmd --zone=public --add-port=9425/tcp --permanent
+firewall-cmd --zone=public --add-port=9419/tcp --permanent
+firewall-cmd --zone=public --add-port=9420/tcp --permanent
+firewall-cmd --zone=public --add-port=9421/tcp --permanent
+firewall-cmd --zone=public --add-port=9422/tcp --permanent
+firewall-cmd --reload
+
+vi /etc/mfs/mfsmount.cfg
+# mfsmaster line equal to the web01-savannah IP address of 10.0.5.200
+
+mkdir -p /mnt/mfs
+mfsmount /mnt/mfs -H moosefs-master
+
+# Repeat for ALL other desired Linux Clients
+```
+
+Now ansible01-savannah should have access to that mp4 file: 
+
+![image](https://github.com/JNicholls2026/SYS-265-PLEX-Media-Server-with-MooseFS/assets/113316987/64289690-6b2f-4b07-9998-a108231fba94)
