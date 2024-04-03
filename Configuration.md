@@ -205,7 +205,7 @@ echo "test" > test1
 # `Part II | Plex Configureations`
 ***
 
-## Installing Plex on nmon02 (10.0.5.13)
+## Installing Plex on nmon02
 * [Installation Resources](https://support.plex.tv/articles/200288586-installation/)
 * [Plex Distributions](https://www.plex.tv/media-server-downloads/?cat=computer&plat=windows)
 
