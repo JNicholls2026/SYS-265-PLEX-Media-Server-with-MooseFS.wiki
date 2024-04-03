@@ -34,7 +34,7 @@ Below are the VM boxes that are going to be used for the project. Make sure to i
 * Anything in #'s within the instructions are comments 
 
 ***
-# `Part I - MooseFS Configurations`
+# `Part I | MooseFS Configurations`
 ***
 
 ## Setup CentOS7 Controller
@@ -202,5 +202,5 @@ echo "test" > test1
 ![image](https://github.com/JNicholls2026/SYS-265-PLEX-Media-Server-with-MooseFS/assets/113251856/012ef6e2-6d75-4291-a480-3902d415d391)
 
 ***
-# `Part II - Installing Plex`
+# `Part II | Installing Plex`
 ***
