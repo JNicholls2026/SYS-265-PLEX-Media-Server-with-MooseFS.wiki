@@ -157,8 +157,7 @@ systemctl start moosefs-chunkserver
 
 ***
 ## Setup Linux Box Client
-* Simple testing box, more clients to come
-* nmon02 - at 10.0.5.13 
+nmon02-savannah at 10.0.5.13 
 
 ```
 curl "https://repository.moosefs.com/RPM-GPG-KEY-MooseFS" > /etc/pki/rpm-gpg/RPM-GPG-KEY-MooseFS
