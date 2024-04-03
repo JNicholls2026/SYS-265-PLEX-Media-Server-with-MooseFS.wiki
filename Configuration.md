@@ -23,7 +23,7 @@ Below are the VM boxes that are going to be used for the project. Make sure to i
 * One Confirmation Client Server - ansible01 (10.0.5.91)
 
 > Minimum for this build would be four servers (controller, metalogger, chunk servers x2). Clients can vary, and this project uses two client servers. 
-> This build assumes you have a working network (DNS, gateway, etc) beforehand 
+>> This build assumes you have a working network (DNS, gateway, etc) beforehand 
 
 **Other important information for configuration**
 * Gateway - 10.0.5.2
