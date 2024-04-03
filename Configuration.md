@@ -202,7 +202,7 @@ echo "test" > test1
 ![image](https://github.com/JNicholls2026/SYS-265-PLEX-Media-Server-with-MooseFS/assets/113251856/012ef6e2-6d75-4291-a480-3902d415d391)
 
 ***
-# `Part II | Plex Configureations`
+# `Part II | Plex Configurations`
 ***
 
 ## Installing Plex on nmon02
@@ -232,3 +232,20 @@ firewall-cmd --reload
 Once navigating to the web browser, this is what should be seen
 
 ![image](https://github.com/JNicholls2026/SYS-265-PLEX-Media-Server-with-MooseFS/assets/113251856/94ff1c00-f5b5-4309-8643-6a0b60a2b68c)
+
+***
+
+## Mounting Plex Files on nmon01 to MooseFS
+
+Go to the dashboard and select the “Add Library” option, select the type, and name the library 
+
+Next screen, select the “Browse for Media Folder) and select the specific mounting for MooseFS (our case /mnt/mfs), then “Add Library” 
+
+![image](https://github.com/JNicholls2026/SYS-265-PLEX-Media-Server-with-MooseFS/assets/113251856/33a629a0-3d1c-4498-bb5f-368719ad4800)
+
+Click Next and then Done
+
+Plex will automatically begin scanning the directory for media files (int this case we do not have any, but if you did put media files in the /mnt/mfs folder it will scan those in the process)
+
+Navigate to the movies library and your media files (if created) will be there
+
