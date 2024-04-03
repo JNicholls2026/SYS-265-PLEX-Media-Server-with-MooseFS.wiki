@@ -14,13 +14,16 @@
 
 Below are the VM boxes that are going to be used for the project. Make sure to include snapshots and that they are all configured to the correct LAN. 
 
-**Five CentOS 7 Servers:** 
+**Six CentOS 7 Servers:** 
 * One Controller Server - web01 (10.0.5.200)
 * One Metalogger Server - nmon01 (10.0.5.11) 
 * Two Chunk Servers - chunk01 & chunk02 (10.0.5.8 & 10.0.5.9)  
   - Two HDDs on each, one HDD each is not configured, about 16GB each. 
-* One Client Server - nmon02 (10.0.5.13)
+* One Test Client Server - nmon02 (10.0.5.13)
+* One Confirmation Client Server - ansible01 (10.0.5.91)
 
+> Minimum for this build would be four servers (controller, metalogger, chunk servers x2). Clients can vary, and this project uses two client servers. 
+> This build assumes you have a working network (DNS, gateway, etc) beforehand 
 
 **Other important information for configuration**
 * Gateway - 10.0.5.2
