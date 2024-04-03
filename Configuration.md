@@ -207,9 +207,9 @@ echo "test" > test1
 
 ## Installing Plex on nmon02 (10.0.5.13)
 * [Installation Resources](https://support.plex.tv/articles/200288586-installation/)
-* [Plex downloads](https://www.plex.tv/media-server-downloads/?cat=computer&plat=windows)
+* [Plex Distributions](https://www.plex.tv/media-server-downloads/?cat=computer&plat=windows)
 
-The link for installation can be found when hovering over the correct installation service 
+The link for installation can be found when hovering over the correct installation distribution, which as been linked above.
 
 ![image](https://github.com/JNicholls2026/SYS-265-PLEX-Media-Server-with-MooseFS/assets/113251856/52771f44-bfd8-4463-ae08-41186af223f0)
 
@@ -228,3 +228,7 @@ firewall-cmd --reload
 
 	# Access the Plex web interface by navigating to http://10.0.5.13:32400/web in a web browser.
 ```
+
+Once navigating to the web browser, this is what should be seen
+
+![image](https://github.com/JNicholls2026/SYS-265-PLEX-Media-Server-with-MooseFS/assets/113251856/94ff1c00-f5b5-4309-8643-6a0b60a2b68c)
