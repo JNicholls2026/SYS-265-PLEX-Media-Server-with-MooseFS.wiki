@@ -245,7 +245,7 @@ Next screen, select the “Browse for Media Folder) and select the specific moun
 
 Click Next and then Done
 
-Plex will automatically begin scanning the directory for media files (int this case we do not have any, but if you did put media files in the /mnt/mfs folder it will scan those in the process)
+Plex will automatically begin scanning the directory for media files (in this case we do not have any, but if you did put media files in the /mnt/mfs folder it will scan those in the process)
 
 Navigate to the movies library and your media files (if created) will be there
 
