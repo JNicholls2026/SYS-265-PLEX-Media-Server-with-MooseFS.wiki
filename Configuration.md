@@ -27,6 +27,9 @@ Below are the VM boxes that are going to be used for the project. Make sure to i
 * DNS - 10.0.5.5
 * Domain Name - (name).local ex: savannah.local 
 
+**Helpful Resources for Setup**
+* For Linux domains - [here](https://github.com/savannahc502/SavC-TechJournal-SYS255/wiki/Lab-11%3A-Linux-Lab) and [here](https://github.com/LPouliot/Soph-Fall-SYS-255-System-Admin-I/wiki/Assignment-10) 
+
 **REMINDER:**
 * Anything in #'s within the instructions are comments 
 
