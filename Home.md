@@ -4,6 +4,6 @@
 
 ### [[Configuration]]
 
-##[Pros and Cons]
+## [Pros and Cons]
 
 ### [[Troubleshooting]]
