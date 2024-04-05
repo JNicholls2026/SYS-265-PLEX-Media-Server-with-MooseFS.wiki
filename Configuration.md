@@ -1,15 +1,5 @@
 # `MooseFS | Build and Install and Test`  
 
-## Group Members:
-* Savannah Ciak
-
-* Lily Pouliot
-
-* James Nicholls 
-
-## Description
-
-
 ## Building 
 
 Below are the VM boxes that are going to be used for the project. Make sure to include snapshots and that they are all configured to the correct LAN. 
