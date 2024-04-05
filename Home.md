@@ -35,7 +35,7 @@ Post-project reflections and conclusion.
 ## [[Personal Reflection By James]]
 
 ***
-References
+## References
 * https://burnhamforensics.com/2019/04/06/moosefs-build-and-installation-guide/ 
   - Main guide reference for MooseFS installation 
 * https://moosefs.com/download/
