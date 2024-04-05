@@ -1,10 +1,8 @@
 # MooseFS | Build and Install and Test
 
-## Building 
+***Introduction and Disclaimers***
 
-Below are the VM boxes that are going to be used for the project. Make sure to include snapshots and that they are all configured to the correct LAN. 
-
-**Six CentOS 7 Servers:** 
+Below are the six CentOS 7 VM Servers that will be used for the project. Include snapshots and that they are all configured to the correct LAN. 
 * One Controller Server - web01 (10.0.5.200)
 * One Metalogger Server - nmon01 (10.0.5.11) 
 * Two Chunk Servers - chunk01 & chunk02 (10.0.5.8 & 10.0.5.9)  
@@ -13,22 +11,18 @@ Below are the VM boxes that are going to be used for the project. Make sure to i
 * One Confirmation Client Server - ansible01 (10.0.5.91)
 
 > Minimum for this build would be four servers (controller, metalogger, chunk servers x2). Clients can vary, and this project uses two client servers. 
->> This build assumes you have a working network (DNS, gateway, etc) beforehand 
 
-**Other important information for configuration**
+> This build assumes you have a working network (DNS, gateway, etc) beforehand. 
+
+> This project is meant for academic purposes only. Use in production is not recommended. 
+
+***Team's Domain Name and Other Important IPs***
 * Gateway - 10.0.5.2
 * DNS - 10.0.5.5
-* Domain Name - (name).local ex: savannah.local 
-
-**Helpful Resources for Setup**
-* For Linux domains - [here](https://github.com/savannahc502/SavC-TechJournal-SYS255/wiki/Lab-11%3A-Linux-Lab) and [here](https://github.com/LPouliot/Soph-Fall-SYS-255-System-Admin-I/wiki/Assignment-10) 
-
-**REMINDER:**
-* Anything in #'s within the instructions are comments 
+* Domain Name - savannah.local 
 
 ***
 # Part I | MooseFS Configurations
-***
 
 ## Setup CentOS7 Controller
 
