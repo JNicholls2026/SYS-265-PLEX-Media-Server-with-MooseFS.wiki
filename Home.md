@@ -25,3 +25,5 @@ Problems we ran into during the course of this project. We originally wanted to 
 
 ## [Pros and Cons](https://github.com/JNicholls2026/SYS-265-PLEX-Media-Server-with-MooseFS/wiki/Pros-and-Cons)
 Post-project reflections and conclusion.
+
+## [[Personal Reflection By James]]
