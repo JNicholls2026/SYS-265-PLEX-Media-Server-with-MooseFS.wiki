@@ -2,6 +2,7 @@
 SYS-265, Champlain College Network Storage Project completed by Savannah Ciak, Lily Pouliot, and James Nicholls. 
 
 ***
+# Introduction
 MooseFS is an open-source, Linux-supported distributed file-sharing system that provides redundancy and file replication. When one file server fails, the other should be able to take over. 
 
 MooseFS environments have four components: 
