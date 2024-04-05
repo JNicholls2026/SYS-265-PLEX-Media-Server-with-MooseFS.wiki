@@ -7,11 +7,8 @@
 
 ***
 ## Cons
-* When it comes to documentation, there is a downside. Despite most of it being well established there are problems with understanding what is needed in the beginning. It is difficult to tell how many VMs are needed for MooseFS to operate as there are many examples found online with different amounts of VMs utilized. Eventually, we learned that one controller, one metalogger, two chunk servers, and one client server was needed but it took longer than expected to figure it out. There was another problem with the firewalls, specifically when it came to our two chunk servers. Instead of showing our two registered chunk servers in the MooseFS Disk section, we instead of a strange traceback error stating it was unable to 
-
-seemed to be a configuration problem but it could also have been something on our end 
+* When it comes to documentation, there is a downside. Despite most of it being well established, there are problems with understanding what is needed in the beginning. It is difficult to tell how many VMs are needed for MooseFS to operate, as there are many examples found online with different amounts of VMs utilized. Eventually, we learned that one controller, one metalogger, two chunk servers, and one client server were needed, but it took longer than expected to figure it out. There was another problem with the firewalls, specifically when it came to our two chunk servers. Instead of showing our two registered chunk servers in the MooseFS Disk section, we were given a strange traceback error. It stated there was a traceback detailing errors, which we then learned was a problem with the firewall and how it was set up before mounting the chunk servers to the controller server. The configuration problem was an unnecessary hurdle that MooseFS was picky about, but it could have also been something on our end.  
 
 ***
-## Recommendation
-
-
+## Level of Diffultity 
+*  We will give a four out of five for MooseFS and Plex Media Player. MooseFS had documentation for times when the project caused us trouble. The user manual provided by the MooseFS company itself was also extremely helpful. Plex Media Player was also easy to install with the helpful resources found online, and mounting Plex MP4 files onto the VMs took a short amount of time to complete. Testing to see if other MooseFS clients could access the MP4 files also did not take a lot of time. Most of the troubleshooting stemmed from configurations with MooseFS. 
